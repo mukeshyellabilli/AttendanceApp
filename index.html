@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Daily Attendance</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- SheetJS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Daily Attendance</h1>
+    <button id="headerHrLoginBtn">HR Login</button>
+  </header>
+
+  <main>
+    <!-- Screen 1: Employee -->
+    <section id="employeeScreen" class="screen">
+      <h2>Employee Panel</h2>
+      <label>Employee ID</label>
+      <input id="empIdInput" type="text" placeholder="e.g. EMP001">
+
+      <div class="row">
+        <button id="empLoginBtn">Login</button>
+        <button id="empLogoutBtn">Logout</button>
+      </div>
+
+      <label>Request Permission</label>
+      <select id="permissionSelect">
+        <option value="">-- Select permission --</option>
+        <option value="1 Hour">1 Hour</option>
+        <option value="2 Hours">2 Hours</option>
+        <option value="Half Day">Half Day</option>
+      </select>
+      <div class="row">
+        <button id="sendPermissionBtn" disabled>Send Request</button>
+      </div>
+
+      <p id="employeeStatus" class="status"></p>
+    </section>
+
+    <!-- Screen 2: HR Login -->
+    <section id="hrLoginScreen" class="screen hidden">
+      <h2>HR Login</h2>
+      <label>HR Employee ID</label>
+      <input id="hrIdInput" type="text" placeholder="HR ID">
+      <label>Password</label>
+      <input id="hrPasswordInput" type="password" placeholder="Password">
+
+      <div class="row">
+        <button id="hrLoginBtn">Login</button>
+        <button id="backToEmployeeFromHrLoginBtn">Back</button>
+      </div>
+
+      <div class="row">
+        <button id="goToCreateHrBtn">Create HR Account</button>
+      </div>
+
+      <p id="hrLoginStatus" class="status"></p>
+    </section>
+
+    <!-- Screen 3: HR Create Account -->
+    <section id="hrCreateScreen" class="screen hidden">
+      <h2>Create HR Account</h2>
+      <label>HR Name</label>
+      <input id="newHrNameInput" type="text" placeholder="HR name">
+      <label>HR Employee ID</label>
+      <input id="newHrIdInput" type="text" placeholder="HR ID">
+      <label>Password</label>
+      <input id="newHrPasswordInput" type="password" placeholder="Password">
+      <label>Confirm Password</label>
+      <input id="newHrConfirmPasswordInput" type="password" placeholder="Confirm Password">
+
+      <div class="row">
+        <button id="createHrBtn">Create Account</button>
+        <button id="backToHrLoginFromCreateBtn">Back</button>
+      </div>
+
+      <p id="createHrStatus" class="status"></p>
+    </section>
+
+    <!-- Screen 4: HR Requests View -->
+    <section id="hrRequestsScreen" class="screen hidden">
+      <h2>HR — Requests & Attendance</h2>
+
+      <table id="hrRequestsTable">
+        <thead>
+          <tr>
+            <th>Employee ID</th>
+            <th>Date</th>
+            <th>Login Time</th>
+            <th>Logout Time</th>
+            <th>Permission Taken</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <div class="row">
+        <button id="exportExcelBtn">Export to Excel (.xlsx)</button>
+        <button id="hrLogoutBtn">Logout HR</button>
+      </div>
+
+      <p id="hrPanelStatus" class="status"></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

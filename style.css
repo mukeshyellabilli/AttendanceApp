@@ -1,0 +1,86 @@
+* { box-sizing: border-box; }
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  color: #222;
+}
+header {
+  position: fixed;
+  top:0; left:0; right:0;
+  background: linear-gradient(90deg,#0b63d6,#42a5f5);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+header h1 { margin:0; font-size:1.3rem; }
+header button {
+  padding:6px 12px;
+  background:#fff;
+  color:#0b63d6;
+  border:none;
+  border-radius:6px;
+  font-weight:600;
+  cursor:pointer;
+}
+main { padding: 100px 16px 16px; max-width: 900px; margin: auto; }
+
+.screen {
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  color: #fff;
+}
+.hidden { display: none; }
+
+#employeeScreen { background: linear-gradient(135deg,#6a11cb,#2575fc); }
+#hrLoginScreen { background: linear-gradient(135deg,#ff512f,#dd2476); }
+#hrCreateScreen { background: linear-gradient(135deg,#11998e,#38ef7d); }
+#hrRequestsScreen { background: linear-gradient(135deg,#f7971e,#ffd200); }
+
+label { display:block; margin-top:10px; font-weight:600; }
+input, select {
+  width:100%;
+  padding:10px;
+  margin-top:6px;
+  border:1px solid #ccc;
+  border-radius:6px;
+  font-size:1rem;
+}
+.row { display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; }
+button {
+  padding:10px 14px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  background:#fff;
+  color:#333;
+  font-weight:600;
+  transition:0.3s;
+}
+button:hover:not([disabled]) { background:#f0f0f0; }
+
+button[disabled] { background:#ccc; cursor:not-allowed; }
+.status { margin-top:10px; font-size:.95rem; color:#fff; }
+
+/* Table styling */
+table { width:100%; border-collapse: collapse; margin-top:14px; background: #fff; color:#222; border-radius:10px; overflow:hidden; }
+th, td {
+  border:1px solid #e0e4eb;
+  padding:10px;
+  text-align:center;
+}
+th { background: #007bff; font-weight:700; color:#fff; }
+.action-cell button { margin:0 2px; padding:6px 8px; font-size:.85rem; background:#0b63d6; color:#fff; border-radius:4px; }
+.action-cell button:hover { background:#0554a0; }
+
+@media(max-width:768px) {
+  .row { flex-direction:column; }
+  th, td { font-size:.85rem; padding:6px; }
+  header h1 { font-size:1.1rem; }
+  header button { font-size:.85rem; padding:5px 10px; }
+}
